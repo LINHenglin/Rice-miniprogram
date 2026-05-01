@@ -1,0 +1,54 @@
+<view class="page-root">
+<navigation-bar homeButton="{{true}}" title="智能识别" back="{{false}}" color="#166534" background="#ecfdf5"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="section">
+    <text class="section-title">作物信息（选填）</text>
+    <input class="line-input" placeholder="水稻品种，如：稻花香、辽粳" value="{{riceVariety}}" bindinput="onVariety" />
+    <textarea
+      class="area-input"
+      placeholder="症状描述：斑点、变色、枯穗等"
+      value="{{symptomDesc}}"
+      bindinput="onSymptom"
+      maxlength="500"
+    />
+  </view>
+
+  <view class="section">
+    <text class="section-title">叶片图像</text>
+    <view wx:if="{{!imagePath}}" class="upload-zone" bindtap="chooseImage">
+      <text class="upload-icon">＋</text>
+      <text class="upload-text">拍照或从相册选择</text>
+      <text class="upload-hint">支持 JPG / PNG 格式上传识别</text>
+    </view>
+    <view wx:else class="preview-wrap">
+      <image class="preview" src="{{imagePath}}" mode="aspectFit" />
+      <view class="preview-actions">
+        <button size="mini" bindtap="clearImage">重选</button>
+        <button class="mini-primary" size="mini" loading="{{loading}}" disabled="{{loading}}" bindtap="startDiagnosis">开始识别</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="section result-block" wx:if="{{result}}">
+    <text class="section-title">识别摘要</text>
+    <view class="kv" wx:if="{{result.classCn}}">
+      <text class="k">病害</text>
+      <text class="v">{{result.classCn}}</text>
+    </view>
+    <view class="kv" wx:if="{{result.confidence != null}}">
+      <text class="k">置信度</text>
+      <text class="v">{{result.confidence}}</text>
+    </view>
+    <view class="kv" wx:if="{{result.treatment}}">
+      <text class="k">防治建议</text>
+      <text class="v multiline">{{result.treatment}}</text>
+    </view>
+    <view class="result-btns">
+      <button size="mini" bindtap="goDetail">查看完整报告</button>
+      <button class="mini-primary" size="mini" bindtap="goChat">关联会话咨询</button>
+    </view>
+  </view>
+
+  <view class="scroll-footer"></view>
+</scroll-view>
+</view>

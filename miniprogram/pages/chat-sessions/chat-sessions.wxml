@@ -1,0 +1,36 @@
+<navigation-bar homeButton="{{true}}" title="对话记录" back="{{true}}" color="#166534" background="#ffffff"></navigation-bar>
+<view class="toolbar">
+  <button class="new-btn" size="mini" bindtap="newChat">新建对话</button>
+</view>
+<scroll-view class="page-scroll" scroll-y type="list" bindscrolltolower="loadMore" lower-threshold="100">
+  <view wx:if="{{list.length === 0 && loading}}" class="ui-skel">
+    <view class="ui-skel-session" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">
+      <view class="ui-skel-line"></view>
+      <view class="ui-skel-line short"></view>
+    </view>
+  </view>
+  <view wx:if="{{list.length === 0 && !loading}}" class="ui-empty">
+    <text class="ui-empty-icon">💬</text>
+    <text class="ui-empty-title">暂无对话记录</text>
+    <text class="ui-empty-sub">新建一条会话，或从识别结果进入「农技咨询」继续追问。</text>
+    <button class="ui-empty-btn" bindtap="newChat">新建对话</button>
+    <button class="ui-empty-btn--ghost" bindtap="goHome">回首页</button>
+  </view>
+  <view
+    class="row"
+    wx:for="{{list}}"
+    wx:key="memoryId"
+    data-mid="{{item.memoryId}}"
+    bindtap="openChat"
+  >
+    <view class="meta">
+      <text class="title">{{item.firstQuestion || '新对话'}}</text>
+      <text class="sub">{{item.timeLabel}}</text>
+    </view>
+    <button class="danger-btn" size="mini" data-mid="{{item.memoryId}}" catchtap="deleteChat">删除</button>
+    <text class="chev">›</text>
+  </view>
+  <view class="footer" wx:if="{{loading && list.length > 0}}">加载中…</view>
+  <view class="footer" wx:elif="{{finished && list.length}}">没有更多了</view>
+  <view class="safe-bottom spacer"></view>
+</scroll-view>

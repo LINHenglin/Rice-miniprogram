@@ -1,0 +1,18 @@
+{
+  "description": "RiceWeb mini program",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "RiceWebMiniProgram",
+  "miniprogramRoot": "./"
+}

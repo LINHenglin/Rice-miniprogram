@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="messages card">
+    <block wx:for="{{messages}}" wx:key="index">
+      <view class="msg {{item.role}}">
+        <view class="role">{{item.role === 'user' ? '你' : 'AI'}}</view>
+        <text selectable>{{item.content}}</text>
+      </view>
+    </block>
+  </view>
+  <view class="input-area card">
+    <textarea class="textarea" placeholder="请输入问题" value="{{question}}" bindinput="onInput"></textarea>
+    <button class="btn-primary" loading="{{loading}}" bindtap="sendMessage">发送</button>
+  </view>
+</view>

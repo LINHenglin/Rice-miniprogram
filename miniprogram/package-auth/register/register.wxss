@@ -1,0 +1,154 @@
+.wrap {
+  min-height: 100vh;
+  padding: 24rpx 32rpx 56rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #f1f8f3 0%, #edf3f0 100%);
+}
+
+.form {
+  background: #ffffff;
+  border-radius: 22rpx;
+  padding: 30rpx 24rpx 28rpx;
+  box-shadow: 0 10rpx 26rpx rgba(15, 63, 39, 0.08);
+}
+
+.field {
+  margin-bottom: 22rpx;
+}
+
+.label {
+  display: block;
+  font-size: 24rpx;
+  color: #14532d;
+  margin-bottom: 10rpx;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  background: #f8fbf9;
+  border-radius: 14rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 22rpx;
+  border: 2rpx solid #dbe8df;
+  box-sizing: border-box;
+  font-size: 26rpx;
+  color: #111827;
+}
+
+.input-err {
+  border-color: #fca5a5;
+  background: #fff1f2;
+}
+
+.ph {
+  color: #9ca3af;
+}
+
+.field-err {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #ef4444;
+  line-height: 1.4;
+}
+
+.password-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #f8fbf9;
+  border-radius: 14rpx;
+  border: 2rpx solid #dbe8df;
+  overflow: hidden;
+}
+
+.password-row.row-err {
+  border-color: #fca5a5;
+  background: #fff1f2;
+}
+
+.password-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.eye-btn {
+  flex-shrink: 0;
+  width: 84rpx;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.eye {
+  width: 34rpx;
+  height: 24rpx;
+  position: relative;
+}
+
+.eye-outline {
+  width: 34rpx;
+  height: 22rpx;
+  border: 3rpx solid #22c55e;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.eye-pupil {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #16a34a;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.eye-slash {
+  display: none;
+}
+
+.eye.close .eye-pupil {
+  opacity: 0.25;
+}
+
+.eye.close .eye-slash {
+  display: block;
+  width: 38rpx;
+  height: 3rpx;
+  background: #22c55e;
+  position: absolute;
+  left: -2rpx;
+  top: 11rpx;
+  transform: rotate(-20deg);
+}
+
+.btn.primary {
+  margin-top: 16rpx;
+  background: linear-gradient(135deg, #166534 0%, #1b8a46 100%);
+  color: #fff;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  box-shadow: 0 10rpx 18rpx rgba(22, 101, 52, 0.2);
+}
+
+.btn.primary::after {
+  border: none;
+}
+
+.link {
+  margin-top: 26rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #166534;
+}

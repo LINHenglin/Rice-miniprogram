@@ -1,0 +1,54 @@
+<view class="detail-shell">
+  <navigation-bar homeButton="{{true}}" title="检测详情" back="{{true}}" color="#166534" background="#ffffff"></navigation-bar>
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-leaf">🌾</view>
+    <text class="loading-text">加载详情中</text>
+    <view class="loading-dots"><view class="dot"></view><view class="dot"></view><view class="dot"></view></view>
+  </view>
+  <scroll-view wx:else class="page-scroll" scroll-y scroll-with-animation="{{false}}">
+    <view class="panel" wx:if="{{detail}}">
+      <image wx:if="{{detail.imgUrl}}" class="hero-img" src="{{detail.imgUrl}}" mode="widthFix" />
+      <view class="block">
+        <text class="label">识别时间</text>
+        <text class="value">{{timeLabel}}</text>
+      </view>
+      <view class="block" wx:if="{{detail.classCn}}">
+        <text class="label">病害名称</text>
+        <text class="value">{{detail.classCn}}</text>
+      </view>
+      <view class="block" wx:if="{{detail.confidence != null}}">
+        <text class="label">置信度</text>
+        <text class="value">{{detail.confidence}}</text>
+      </view>
+      <view class="block" wx:if="{{detail.treatment}}">
+        <text class="label">防治建议</text>
+        <text class="value pre">{{detail.treatment}}</text>
+      </view>
+      <view class="block" wx:if="{{analysisLines.length}}">
+        <text class="label">分析报告</text>
+        <view class="analysis-md">
+          <block wx:for="{{analysisLines}}" wx:key="id">
+            <view wx:if="{{item.type == 'spacer'}}" class="md-spacer"></view>
+            <text wx:elif="{{item.type == 'h1'}}" class="md-line md-h1" selectable>{{item.text}}</text>
+            <text wx:elif="{{item.type == 'h2'}}" class="md-line md-h2" selectable>{{item.text}}</text>
+            <text wx:elif="{{item.type == 'h3'}}" class="md-line md-h3" selectable>{{item.text}}</text>
+            <view wx:elif="{{item.type == 'li'}}" class="md-line md-li">
+              <text class="md-li-dot">·</text>
+              <text class="md-li-text" selectable>{{item.text}}</text>
+            </view>
+            <text wx:elif="{{item.type == 'quote'}}" class="md-line md-quote" selectable>{{item.text}}</text>
+            <text wx:else class="md-line md-p" selectable>{{item.text}}</text>
+          </block>
+        </view>
+      </view>
+      <button class="btn-chat" bindtap="goChat">用本会话继续问 AI</button>
+    </view>
+    <view wx:else class="empty-panel">
+      <view class="empty-icon">📋</view>
+      <text class="empty-title">未找到该记录</text>
+      <text class="empty-sub">可能已被删除，或链接无效</text>
+      <button class="empty-btn" bindtap="goList">返回记录列表</button>
+    </view>
+    <view class="scroll-footer"></view>
+  </scroll-view>
+</view>

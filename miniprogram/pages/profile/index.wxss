@@ -1,0 +1,13 @@
+.row {
+  margin-bottom: 12rpx;
+}
+
+.label {
+  color: #909399;
+}
+
+.logout {
+  margin-top: 20rpx;
+  color: #fff;
+  background: #f56c6c;
+}

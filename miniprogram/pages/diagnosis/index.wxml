@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="card">
+    <button bindtap="chooseImage">选择图片</button>
+    <image wx:if="{{imagePath}}" src="{{imagePath}}" mode="widthFix" class="preview"></image>
+    <input class="input" placeholder="水稻品种（可选）" value="{{riceVariety}}" bindinput="onVarietyInput" />
+    <textarea class="input textarea" placeholder="症状描述（可选）" value="{{symptomDesc}}" bindinput="onSymptomInput"></textarea>
+    <button class="btn-primary" loading="{{loading}}" bindtap="doDiagnosis">开始诊断</button>
+  </view>
+
+  <view class="card result" wx:if="{{resultText}}">
+    <view class="result-title">诊断结果</view>
+    <text selectable>{{resultText}}</text>
+  </view>
+
+  <view class="nav-actions">
+    <button size="mini" bindtap="goChat">去对话</button>
+    <button size="mini" bindtap="goProfile">个人中心</button>
+  </view>
+</view>

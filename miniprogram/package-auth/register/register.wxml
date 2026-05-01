@@ -1,0 +1,85 @@
+<navigation-bar title="注册" back="{{true}}" homeButton="{{false}}" color="#166534" background="#ffffff"></navigation-bar>
+<view class="wrap">
+  <view class="form">
+    <view class="field">
+      <text class="label">用户名</text>
+      <input
+        class="input {{errUsername ? 'input-err' : ''}}"
+        type="text"
+        placeholder="请输入用户名"
+        placeholder-class="ph"
+        value="{{username}}"
+        data-field="username"
+        bindinput="onUsername"
+        bindfocus="onFieldFocus"
+        bindblur="onFieldBlur"
+      />
+      <text class="field-err" wx:if="{{errUsername}}">{{errUsername}}</text>
+    </view>
+    <view class="field">
+      <text class="label">邮箱</text>
+      <input
+        class="input {{errEmail ? 'input-err' : ''}}"
+        type="text"
+        placeholder="请输入邮箱"
+        placeholder-class="ph"
+        value="{{email}}"
+        data-field="email"
+        bindinput="onEmail"
+        bindfocus="onFieldFocus"
+        bindblur="onFieldBlur"
+      />
+      <text class="field-err" wx:if="{{errEmail}}">{{errEmail}}</text>
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <view class="password-row {{errPassword ? 'row-err' : ''}}">
+        <input
+          class="input password-input"
+          password="{{!showPassword}}"
+          placeholder="密码至少6位"
+          placeholder-class="ph"
+          value="{{password}}"
+          data-field="password"
+          bindinput="onPassword"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+        />
+        <view class="eye-btn" catchtap="togglePasswordVisible">
+          <view class="eye {{showPassword ? 'open' : 'close'}}">
+            <view class="eye-outline"></view>
+            <view class="eye-pupil"></view>
+            <view class="eye-slash"></view>
+          </view>
+        </view>
+      </view>
+      <text class="field-err" wx:if="{{errPassword}}">{{errPassword}}</text>
+    </view>
+    <view class="field">
+      <text class="label">确认密码</text>
+      <view class="password-row {{errConfirm ? 'row-err' : ''}}">
+        <input
+          class="input password-input"
+          password="{{!showConfirmPassword}}"
+          placeholder="再次输入密码"
+          placeholder-class="ph"
+          value="{{confirmPassword}}"
+          data-field="confirm"
+          bindinput="onConfirmPassword"
+          bindfocus="onFieldFocus"
+          bindblur="onFieldBlur"
+        />
+        <view class="eye-btn" catchtap="toggleConfirmPasswordVisible">
+          <view class="eye {{showConfirmPassword ? 'open' : 'close'}}">
+            <view class="eye-outline"></view>
+            <view class="eye-pupil"></view>
+            <view class="eye-slash"></view>
+          </view>
+        </view>
+      </view>
+      <text class="field-err" wx:if="{{errConfirm}}">{{errConfirm}}</text>
+    </view>
+    <button class="btn primary" loading="{{loading}}" disabled="{{loading}}" bindtap="submit">注册</button>
+    <view class="link" bindtap="goLogin">已有账号？去登录</view>
+  </view>
+</view>

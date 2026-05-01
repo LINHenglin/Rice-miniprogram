@@ -1,0 +1,57 @@
+<navigation-bar homeButton="{{true}}" title="管理统计" back="{{true}}" color="#166534" background="#ffffff"></navigation-bar>
+<scroll-view class="wrap" scroll-y type="list">
+  <view wx:if="{{loading}}" class="muted">加载中…</view>
+  <view wx:elif="{{err}}" class="err">{{err}}</view>
+  <block wx:else>
+    <view class="grid">
+      <view class="cell">
+        <text class="num">{{stats.userCount != null ? stats.userCount : '-'}}</text>
+        <text class="cap">注册用户</text>
+      </view>
+      <view class="cell">
+        <text class="num">{{stats.detectionCount != null ? stats.detectionCount : '-'}}</text>
+        <text class="cap">累计识别</text>
+      </view>
+      <view class="cell">
+        <text class="num">{{stats.chatSessionCount != null ? stats.chatSessionCount : '-'}}</text>
+        <text class="cap">对话会话</text>
+      </view>
+      <view class="cell">
+        <text class="num">{{stats.todayDetectionCount != null ? stats.todayDetectionCount : '-'}}</text>
+        <text class="cap">今日识别</text>
+      </view>
+    </view>
+
+    <view class="panel">
+      <view class="panel-head">用户管理</view>
+      <view wx:if="{{loadingUsers}}" class="muted small">加载用户中…</view>
+      <view wx:if="{{!loadingUsers && users.length === 0}}" class="muted small">暂无用户</view>
+      <view class="user-row" wx:for="{{users}}" wx:key="userId">
+        <view class="left">
+          <view class="name-line">
+            <text class="name">{{item.username || '-'}}</text>
+            <text class="role">{{item.role || 'user'}}</text>
+          </view>
+          <text class="sub">{{item.email || '-'}} · {{item.createTimeLabel || '-'}}</text>
+        </view>
+        <button
+          wx:if="{{item.role !== 'admin'}}"
+          class="status-btn {{item.disabled ? 'enable' : 'disable'}}"
+          size="mini"
+          data-id="{{item.userId}}"
+          data-disabled="{{item.disabled}}"
+          data-role="{{item.role}}"
+          bindtap="toggleUser"
+        >{{item.disabled ? '启用' : '禁用'}}</button>
+        <text wx:else class="admin-tag">管理员</text>
+      </view>
+
+      <view class="pager" wx:if="{{total > pageSize}}">
+        <button size="mini" bindtap="prevPage" disabled="{{page <= 1 || loadingUsers}}">上一页</button>
+        <text class="page-label">{{pageLabel}}</text>
+        <button size="mini" bindtap="nextPage" disabled="{{page >= maxPage || loadingUsers}}">下一页</button>
+      </view>
+    </view>
+  </block>
+  <view class="safe-bottom spacer"></view>
+</scroll-view>

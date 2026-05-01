@@ -1,0 +1,78 @@
+<view class="chat-root">
+  <navigation-bar homeButton="{{true}}" title="农技咨询" back="{{true}}" color="#166534" background="#ecfdf5"></navigation-bar>
+  <view class="page-main">
+    <view class="hint-bar" bindtap="goSessions">
+      <view class="hint-left">
+        <text>查看全部会话</text>
+        <text class="stream-tag" wx:if="{{streamHint}}">{{streamHint}}</text>
+      </view>
+      <text class="link">›</text>
+    </view>
+    <view class="ctx-bar" wx:if="{{contextLabel}}">
+      <text class="ctx-label">{{contextLabel}}</text>
+      <text class="ctx-desc" wx:if="{{contextDesc}}">{{contextDesc}}</text>
+    </view>
+    <view class="msg-scroll-wrap">
+    <scroll-view
+      class="msg-area"
+      scroll-y
+      scroll-into-view="{{scrollInto}}"
+      scroll-with-animation="{{false}}"
+      style="height: {{msgAreaPx}}px;"
+    >
+      <view wx:if="{{loadingHistory}}" class="sys">加载历史…</view>
+      <view wx:if="{{!messages.length && !loadingHistory}}" class="chat-empty ui-empty">
+        <text class="ui-empty-icon">🌾</text>
+        <text class="ui-empty-title">您好，我是水稻病虫害助手</text>
+        <text class="ui-empty-sub">在下方输入问题并发送，我会以气泡形式在这里回复您。</text>
+      </view>
+      <block wx:for="{{messages}}" wx:key="index">
+        <view id="msg-{{index}}" class="msg-row {{item.role}}">
+          <view class="msg-avatar" wx:if="{{item.role === 'assistant'}}">🌾</view>
+          <view class="msg-body">
+            <text class="msg-role" wx:if="{{item.role === 'user'}}">我</text>
+            <text class="msg-role" wx:else>AI 助手</text>
+            <view class="bubble">
+              <view wx:if="{{item.role === 'assistant'}}" class="bubble-md-block">
+                <block wx:if="{{item.mdLines && item.mdLines.length}}">
+                  <block wx:for="{{item.mdLines}}" wx:key="id" wx:for-item="ln">
+                    <view wx:if="{{ln.type == 'spacer'}}" class="chat-md-spacer"></view>
+                    <text wx:elif="{{ln.type == 'h1'}}" class="chat-md-line chat-md-h1" selectable>{{ln.text}}</text>
+                    <text wx:elif="{{ln.type == 'h2'}}" class="chat-md-line chat-md-h2" selectable>{{ln.text}}</text>
+                    <text wx:elif="{{ln.type == 'h3'}}" class="chat-md-line chat-md-h3" selectable>{{ln.text}}</text>
+                    <view wx:elif="{{ln.type == 'li'}}" class="chat-md-line chat-md-li">
+                      <text class="chat-md-li-dot">·</text>
+                      <text class="chat-md-li-text" selectable>{{ln.text}}</text>
+                    </view>
+                    <text wx:elif="{{ln.type == 'quote'}}" class="chat-md-line chat-md-quote" selectable>{{ln.text}}</text>
+                    <text wx:else class="chat-md-line chat-md-p" selectable>{{ln.text}}</text>
+                  </block>
+                </block>
+                <view wx:else class="bubble-text">{{item.content}}</view>
+              </view>
+              <view wx:else class="bubble-text">{{item.content}}</view>
+            </view>
+          </view>
+          <view class="msg-avatar user-av" wx:if="{{item.role === 'user'}}">我</view>
+        </view>
+      </block>
+      <view id="bottom-anchor" class="bottom-anchor"></view>
+    </scroll-view>
+    </view>
+    <view class="composer safe-bottom">
+    <textarea
+      class="composer-input"
+      auto-height
+      maxlength="2000"
+      placeholder="输入问题，发送后与 AI 对话（支持流式回复）"
+      value="{{input}}"
+      bindinput="onInput"
+      disabled="{{sending}}"
+    />
+    <view class="composer-actions">
+      <button wx:if="{{sending}}" class="stop" bindtap="stopStream">停止生成</button>
+      <button class="send {{sending ? 'send-disabled' : ''}}" disabled="{{sending}}" bindtap="send">发送</button>
+    </view>
+    </view>
+  </view>
+</view>

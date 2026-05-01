@@ -1,0 +1,27 @@
+<navigation-bar title="登录" back="{{true}}" homeButton="{{false}}" color="#166534" background="#ffffff"></navigation-bar>
+<view class="wrap">
+  <view class="brand">
+    <text class="brand-name">Rice</text>
+  </view>
+  <view class="form">
+    <view class="field">
+      <text class="label">用户名</text>
+      <input class="input" placeholder="用户名或邮箱" bindinput="onUsername" value="{{username}}" />
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <view class="password-row">
+        <input class="input password-input" password="{{!showPassword}}" placeholder="密码" bindinput="onPassword" value="{{password}}" />
+        <view class="eye-btn" bindtap="togglePasswordVisible">
+          <view class="eye {{showPassword ? 'open' : 'close'}}">
+            <view class="eye-outline"></view>
+            <view class="eye-pupil"></view>
+            <view class="eye-slash"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <button class="btn primary" loading="{{loading}}" disabled="{{loading}}" bindtap="submit">登录</button>
+    <view class="link" bindtap="goRegister">没有账号？去注册</view>
+  </view>
+</view>

@@ -1,0 +1,140 @@
+/* 整页 flex：scroll 区域 = 视口 − 导航栏，避免 100vh + TabBar 把底部内容挡住 */
+.page-root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.page-scroll {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 0 24rpx;
+  padding-bottom: calc(130rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: #eef4f1;
+}
+
+.scroll-footer {
+  height: 8rpx;
+}
+
+.section {
+  background: #fff;
+  border-radius: 22rpx;
+  padding: 24rpx;
+  margin-top: 24rpx;
+  border: 1rpx solid #e5efe8;
+  box-shadow: 0 10rpx 24rpx rgba(18, 72, 43, 0.07);
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #166534;
+  margin-bottom: 20rpx;
+}
+
+.line-input {
+  border: 2rpx solid #dbe8df;
+  border-radius: 14rpx;
+  padding: 0 20rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  margin-bottom: 16rpx;
+  background: #f8fbf9;
+  box-sizing: border-box;
+}
+
+.area-input {
+  width: 100%;
+  min-height: 200rpx;
+  border: 2rpx solid #dbe8df;
+  border-radius: 14rpx;
+  padding: 18rpx 20rpx;
+  background: #f8fbf9;
+  box-sizing: border-box;
+}
+
+.upload-zone {
+  border: 2rpx dashed #7ad99f;
+  border-radius: 18rpx;
+  padding: 48rpx 24rpx;
+  text-align: center;
+  background: linear-gradient(180deg, #eefcf2 0%, #e8f7ee 100%);
+}
+
+.upload-icon {
+  font-size: 64rpx;
+  color: #166534;
+}
+
+.upload-text {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: #374151;
+}
+
+.upload-hint {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9ca3af;
+}
+
+.preview {
+  width: 100%;
+  max-height: 500rpx;
+  border-radius: 14rpx;
+  border: 1rpx solid #dbe8df;
+  background: #f3f4f6;
+}
+
+.preview-actions {
+  margin-top: 20rpx;
+  display: flex;
+  gap: 24rpx;
+  justify-content: flex-end;
+}
+
+.mini-primary {
+  background: linear-gradient(135deg, #166534 0%, #1b8a46 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 8rpx 16rpx rgba(22, 101, 52, 0.2);
+}
+
+.kv {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+}
+
+.k {
+  width: 160rpx;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.v {
+  flex: 1;
+  color: #111827;
+}
+
+.v.multiline {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.result-btns {
+  margin-top: 24rpx;
+  display: flex;
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+

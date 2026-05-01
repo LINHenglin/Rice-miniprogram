@@ -1,0 +1,147 @@
+.wrap {
+  min-height: 100vh;
+  padding: 40rpx 32rpx 56rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #f1f8f3 0%, #edf3f0 100%);
+}
+
+.brand {
+  margin: 10rpx 0 30rpx;
+  padding: 26rpx 24rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(140deg, #166534 0%, #1f8a46 100%);
+  box-shadow: 0 14rpx 30rpx rgba(21, 80, 45, 0.2);
+}
+
+.brand-name {
+  display: block;
+  font-size: 60rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: #ffffff;
+}
+
+.brand-tip {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.form {
+  background: #ffffff;
+  border-radius: 22rpx;
+  padding: 30rpx 24rpx 28rpx;
+  box-shadow: 0 10rpx 26rpx rgba(15, 63, 39, 0.08);
+}
+
+.field {
+  margin-bottom: 26rpx;
+}
+
+.label {
+  display: block;
+  font-size: 24rpx;
+  color: #14532d;
+  margin-bottom: 10rpx;
+  font-weight: 600;
+}
+
+.input {
+  background: #f8fbf9;
+  border-radius: 14rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0 22rpx;
+  border: 2rpx solid #dbe8df;
+  box-sizing: border-box;
+  font-size: 26rpx;
+}
+
+.password-row {
+  display: flex;
+  align-items: center;
+  background: #f8fbf9;
+  border-radius: 14rpx;
+  border: 2rpx solid #dbe8df;
+  overflow: hidden;
+}
+
+.password-input {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+}
+
+.eye-btn {
+  flex-shrink: 0;
+  width: 84rpx;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 2rpx solid #e5e7eb;
+  background: #eff8f2;
+}
+
+.eye {
+  width: 34rpx;
+  height: 24rpx;
+  position: relative;
+}
+
+.eye-outline {
+  width: 34rpx;
+  height: 22rpx;
+  border: 3rpx solid #22c55e;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.eye-pupil {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #16a34a;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.eye-slash {
+  display: none;
+}
+
+.eye.close .eye-pupil {
+  opacity: 0.25;
+}
+
+.eye.close .eye-slash {
+  display: block;
+  width: 38rpx;
+  height: 3rpx;
+  background: #22c55e;
+  position: absolute;
+  left: -2rpx;
+  top: 11rpx;
+  transform: rotate(-20deg);
+}
+
+.btn.primary {
+  margin-top: 10rpx;
+  background: linear-gradient(135deg, #166534 0%, #1b8a46 100%);
+  color: #fff;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+  height: 84rpx;
+  line-height: 84rpx;
+  box-shadow: 0 10rpx 18rpx rgba(22, 101, 52, 0.2);
+}
+
+.link {
+  margin-top: 26rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #166534;
+}

@@ -1,0 +1,41 @@
+<navigation-bar title="水稻病虫害助手" back="{{false}}" color="#166534" background="#ecfdf5"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="hero">
+    <view class="hero-topline">
+      <text class="hero-tag">AI 农技平台</text>
+      <view class="hero-badge" wx:if="{{loggedIn}}">已登录</view>
+      <view class="hero-badge muted" wx:else bindtap="goLogin">点击登录</view>
+    </view>
+    <text class="hero-title">Rice</text>
+    <text class="hero-title-cn">水稻病虫害助手</text>
+    <text class="hero-sub">智能识别 · 诊断记录 · 农技咨询</text>
+    <view class="hero-points">
+      <text class="point">10类病虫害识别</text>
+      <text class="point">多轮会话诊断</text>
+      <text class="point">田间防治建议</text>
+    </view>
+  </view>
+
+  <view class="card-grid">
+    <view class="card" bindtap="goDiagnosis">
+      <text class="card-title">智能识别</text>
+      <text class="card-desc">上传叶片照片，获取病害分析与防治建议</text>
+    </view>
+    <view class="card" bindtap="goHistory">
+      <text class="card-title">识别记录</text>
+      <text class="card-desc">查看历史识别结果与诊断报告</text>
+    </view>
+    <view class="card" bindtap="goChatSessions">
+      <text class="card-title">农技咨询</text>
+      <text class="card-desc">多轮对话，深入咨询防治与田间管理</text>
+    </view>
+    <view class="card" bindtap="goProfile">
+      <text class="card-title">个人中心</text>
+      <text class="card-desc">查看账号信息、编辑资料与退出登录</text>
+    </view>
+  </view>
+
+  <view class="tips safe-bottom">
+    <text class="tips-text">说明：识别结果由模型生成，仅供参考，请结合田间实际情况与农技人员意见综合判断。</text>
+  </view>
+</scroll-view>

@@ -1,0 +1,36 @@
+.messages {
+  min-height: 60vh;
+}
+
+.msg {
+  padding: 14rpx;
+  border-radius: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.msg.user {
+  background: #e8f8ef;
+}
+
+.msg.assistant {
+  background: #f7f7f7;
+}
+
+.role {
+  font-size: 24rpx;
+  color: #909399;
+  margin-bottom: 4rpx;
+}
+
+.input-area {
+  margin-top: 20rpx;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 120rpx;
+  border: 1rpx solid #dcdfe6;
+  border-radius: 12rpx;
+  padding: 16rpx;
+  margin-bottom: 12rpx;
+}

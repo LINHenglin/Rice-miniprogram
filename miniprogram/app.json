@@ -1,0 +1,79 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/diagnosis/diagnosis",
+    "pages/history/history",
+    "pages/detection-detail/detection-detail",
+    "pages/chat/chat",
+    "pages/chat-sessions/chat-sessions",
+    "pages/profile/profile",
+    "pages/admin-stats/admin-stats"
+  ],
+  "subPackages": [
+    {
+      "root": "package-auth",
+      "name": "package-auth",
+      "pages": ["login/login", "register/register"]
+    }
+  ],
+  "preloadRule": {
+    "pages/home/home": { "network": "all", "packages": ["package-auth"] },
+    "pages/diagnosis/diagnosis": { "network": "all", "packages": ["package-auth"] },
+    "pages/history/history": { "network": "all", "packages": ["package-auth"] },
+    "pages/profile/profile": { "network": "all", "packages": ["package-auth"] },
+    "pages/admin-stats/admin-stats": { "network": "all", "packages": ["package-auth"] },
+    "pages/detection-detail/detection-detail": { "network": "all", "packages": ["package-auth"] },
+    "pages/chat/chat": { "network": "all", "packages": ["package-auth"] },
+    "pages/chat-sessions/chat-sessions": { "network": "all", "packages": ["package-auth"] }
+  },
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#166534",
+    "backgroundColor": "#fafdfb",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/diagnosis/diagnosis",
+        "text": "识别",
+        "iconPath": "assets/tab-scan.png",
+        "selectedIconPath": "assets/tab-scan-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录",
+        "iconPath": "assets/tab-list.png",
+        "selectedIconPath": "assets/tab-list-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tab-user.png",
+        "selectedIconPath": "assets/tab-user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

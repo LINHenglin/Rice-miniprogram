@@ -1,0 +1,66 @@
+<navigation-bar homeButton="{{true}}" title="我的" back="{{false}}" color="#166534" background="#ffffff"></navigation-bar>
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view wx:if="{{!loggedIn}}" class="guest">
+    <text class="guest-icon">🌾</text>
+    <text class="guest-title">登录后同步检测与对话记录</text>
+    <text class="guest-sub">支持编辑资料、查看历史记录与管理会话。</text>
+    <button class="btn primary" bindtap="goLogin">登录 / 注册</button>
+  </view>
+
+  <view wx:else class="card user-card">
+    <view wx:if="{{!editing}}">
+      <view class="avatar-wrap">
+        <image wx:if="{{user && user.avatarUrl}}" class="avatar" src="{{user.avatarUrl}}" mode="aspectFill" />
+        <view wx:else class="avatar placeholder">🌾</view>
+      </view>
+      <view class="info">
+        <text class="name">{{user.username || '用户'}}</text>
+        <text class="email" wx:if="{{user.phone}}">电话：{{user.phone}}</text>
+        <text class="email" wx:else>电话：暂未设置</text>
+        <text class="email" wx:if="{{user.email}}">{{user.email}}</text>
+        <text class="email" wx:else>暂未设置邮箱</text>
+        <text class="muted" wx:if="{{loading}}">加载中…</text>
+        <button class="edit-btn" bindtap="editProfile">编辑个人资料</button>
+      </view>
+    </view>
+    <view wx:else class="edit-form">
+      <view class="avatar-wrap edit-avatar-wrap">
+        <image wx:if="{{editedUser.avatarUrl}}" class="avatar" src="{{editedUser.avatarUrl}}" mode="aspectFill" bindtap="chooseAvatar" />
+        <view wx:else class="avatar placeholder" bindtap="chooseAvatar">上传头像</view>
+      </view>
+      <view class="form-group">
+        <view class="form-item">
+          <text class="label">用户名</text>
+          <input class="input" value="{{editedUser.username}}" bindinput="onUsernameInput" placeholder="请输入用户名" />
+        </view>
+        <view class="form-item">
+          <text class="label">电话</text>
+          <input class="input" value="{{editedUser.phone}}" bindinput="onPhoneInput" placeholder="请输入联系电话" />
+        </view>
+        <view class="form-item">
+          <text class="label">邮箱</text>
+          <input class="input" value="{{editedUser.email}}" bindinput="onEmailInput" placeholder="请输入邮箱" />
+        </view>
+        <view class="buttons">
+          <button class="btn save" bindtap="saveProfile" loading="{{loading}}">保存</button>
+          <button class="btn cancel" bindtap="cancelEdit">取消</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loggedIn}}" class="menu">
+    <view class="menu-item" bindtap="goChatSessions">
+      <text class="menu-title">对话记录</text>
+      <text class="chev">›</text>
+    </view>
+    <view class="menu-item" wx:if="{{user && user.role === 'admin'}}" bindtap="goAdmin">
+      <text class="menu-title">管理统计</text>
+      <text class="chev">›</text>
+    </view>
+    <view class="menu-item danger" bindtap="logout">
+      <text class="menu-title">退出登录</text>
+    </view>
+  </view>
+
+</scroll-view>

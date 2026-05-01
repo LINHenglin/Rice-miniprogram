@@ -1,0 +1,122 @@
+page {
+  --rtice-primary: #166534;
+  --rtice-primary-2: #15803d;
+  --rtice-primary-light: #dcfce7;
+  --rtice-bg: #eef4f1;
+  --rtice-card: #ffffff;
+  --rtice-text: #111827;
+  --rtice-muted: #6b7280;
+  background-color: var(--rtice-bg);
+  color: var(--rtice-text);
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+button {
+  border-radius: 14rpx;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 空状态（列表页复用） */
+.ui-empty {
+  margin-top: 40rpx;
+  padding: 56rpx 36rpx 48rpx;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 22rpx;
+  border: 1rpx solid #e5efe8;
+  box-shadow: 0 10rpx 24rpx rgba(18, 72, 43, 0.07);
+}
+
+.ui-empty-icon {
+  display: block;
+  font-size: 72rpx;
+  line-height: 1;
+  margin-bottom: 20rpx;
+}
+
+.ui-empty-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #14532d;
+}
+
+.ui-empty-sub {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  line-height: 1.55;
+}
+
+.ui-empty-btn {
+  margin-top: 32rpx;
+  background: linear-gradient(135deg, #166534 0%, #1b8a46 100%);
+  color: #ffffff;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  box-shadow: 0 8rpx 16rpx rgba(22, 101, 52, 0.2);
+}
+
+.ui-empty-btn--ghost {
+  margin-top: 20rpx;
+  background: #f0fdf4;
+  color: #166534;
+  border: 2rpx solid #bbf7d0;
+  box-shadow: none;
+}
+
+/* 列表首屏骨架 */
+.ui-skel {
+  margin-top: 24rpx;
+}
+
+.ui-skel-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 20rpx 18rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #e5efe8;
+  box-shadow: 0 4rpx 14rpx rgba(18, 72, 43, 0.05);
+}
+
+.ui-skel-thumb {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 14rpx;
+  background: #e8f2eb;
+  flex-shrink: 0;
+}
+
+.ui-skel-lines {
+  flex: 1;
+  margin-left: 20rpx;
+}
+
+.ui-skel-line {
+  height: 28rpx;
+  border-radius: 8rpx;
+  margin-bottom: 16rpx;
+  background: #e8f2eb;
+}
+
+.ui-skel-line.short {
+  width: 55%;
+  margin-bottom: 0;
+}
+
+.ui-skel-session {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx 22rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid #e5efe8;
+  box-shadow: 0 4rpx 14rpx rgba(18, 72, 43, 0.05);
+}
