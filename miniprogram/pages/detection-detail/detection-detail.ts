@@ -1,8 +1,10 @@
 import { resolveRemoteAssetUrl } from '../../config'
+import { openRecordDetectionPage } from '../../utils/historyRoute'
 import { requireLogin } from '../../utils/auth'
 import { request, type DiagnosisResult } from '../../utils/request'
 import { formatTimeLabel } from '../../utils/format'
 import { setDiagnosisContext } from '../../utils/diagnosisContext'
+import { localizeAnalysisReport } from '../../utils/analysisReportZh'
 import { parseSimpleMarkdown, type MdLine } from '../../utils/simpleMarkdown'
 
 Page({
@@ -39,7 +41,8 @@ Page({
         mergedImageUrl: raw.mergedImageUrl ? resolveRemoteAssetUrl(raw.mergedImageUrl) : raw.mergedImageUrl,
         binaryMaskUrl: raw.binaryMaskUrl ? resolveRemoteAssetUrl(raw.binaryMaskUrl) : raw.binaryMaskUrl,
       }
-      const analysisText = detail.analysisResult ? String(detail.analysisResult) : ''
+      const rawAnalysis = detail.analysisResult ? String(detail.analysisResult) : ''
+      const analysisText = rawAnalysis ? localizeAnalysisReport(rawAnalysis) : ''
       const analysisLines = analysisText ? parseSimpleMarkdown(analysisText) : []
       this.setData({
         detail,
@@ -79,7 +82,7 @@ Page({
   goList() {
     wx.navigateBack({
       fail: () => {
-        wx.switchTab({ url: '/pages/history/history' })
+        openRecordDetectionPage()
       },
     })
   },

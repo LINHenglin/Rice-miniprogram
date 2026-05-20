@@ -1,20 +1,12 @@
 import { request } from '../../utils/request'
 import { PAGE_LOGIN } from '../../utils/routes'
 
-function isValidEmail(s: string): boolean {
-  const t = s.trim()
-  if (!t) return false
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)
-}
-
 Page({
   data: {
     username: '',
-    email: '',
     password: '',
     confirmPassword: '',
     errUsername: '',
-    errEmail: '',
     errPassword: '',
     errConfirm: '',
     showPassword: false,
@@ -23,9 +15,6 @@ Page({
   },
   onUsername(e: WechatMiniprogram.Input) {
     this.setData({ username: e.detail.value })
-  },
-  onEmail(e: WechatMiniprogram.Input) {
-    this.setData({ email: e.detail.value })
   },
   onPassword(e: WechatMiniprogram.Input) {
     this.setData({ password: e.detail.value })
@@ -37,7 +26,6 @@ Page({
     const field = e.currentTarget.dataset.field as string
     if (!field) return
     if (field === 'username') this.setData({ errUsername: '' })
-    if (field === 'email') this.setData({ errEmail: '' })
     if (field === 'password') this.setData({ errPassword: '' })
     if (field === 'confirm') this.setData({ errConfirm: '' })
   },
@@ -46,11 +34,6 @@ Page({
     if (field === 'username') {
       const v = this.data.username.trim()
       if (!v) this.setData({ errUsername: '请输入用户名' })
-    }
-    if (field === 'email') {
-      const v = this.data.email.trim()
-      if (!v) this.setData({ errEmail: '请输入邮箱' })
-      else if (!isValidEmail(v)) this.setData({ errEmail: '请输入正确的邮箱' })
     }
     if (field === 'password') {
       const v = this.data.password
@@ -74,24 +57,15 @@ Page({
     let ok = true
     const next: Record<string, string> = {
       errUsername: '',
-      errEmail: '',
       errPassword: '',
       errConfirm: '',
     }
     const username = this.data.username.trim()
-    const email = this.data.email.trim()
     const password = this.data.password
     const confirmPassword = this.data.confirmPassword
 
     if (!username) {
       next.errUsername = '请输入用户名'
-      ok = false
-    }
-    if (!email) {
-      next.errEmail = '请输入邮箱'
-      ok = false
-    } else if (!isValidEmail(email)) {
-      next.errEmail = '请输入正确的邮箱'
       ok = false
     }
     if (!password) {
@@ -117,7 +91,6 @@ Page({
       return
     }
     const username = this.data.username.trim()
-    const email = this.data.email.trim()
     const password = this.data.password
     this.setData({ loading: true })
     try {
@@ -127,7 +100,6 @@ Page({
         data: {
           username,
           password,
-          email,
         },
       })
       wx.showToast({ title: '注册成功，请登录', icon: 'success' })

@@ -3,11 +3,12 @@
     "pages/home/home",
     "pages/diagnosis/diagnosis",
     "pages/history/history",
+    "pages/record-detection/record-detection",
+    "pages/record-chat/record-chat",
     "pages/detection-detail/detection-detail",
     "pages/chat/chat",
     "pages/chat-sessions/chat-sessions",
-    "pages/profile/profile",
-    "pages/admin-stats/admin-stats"
+    "pages/profile/profile"
   ],
   "subPackages": [
     {
@@ -20,8 +21,9 @@
     "pages/home/home": { "network": "all", "packages": ["package-auth"] },
     "pages/diagnosis/diagnosis": { "network": "all", "packages": ["package-auth"] },
     "pages/history/history": { "network": "all", "packages": ["package-auth"] },
+    "pages/record-detection/record-detection": { "network": "all", "packages": ["package-auth"] },
+    "pages/record-chat/record-chat": { "network": "all", "packages": ["package-auth"] },
     "pages/profile/profile": { "network": "all", "packages": ["package-auth"] },
-    "pages/admin-stats/admin-stats": { "network": "all", "packages": ["package-auth"] },
     "pages/detection-detail/detection-detail": { "network": "all", "packages": ["package-auth"] },
     "pages/chat/chat": { "network": "all", "packages": ["package-auth"] },
     "pages/chat-sessions/chat-sessions": { "network": "all", "packages": ["package-auth"] }

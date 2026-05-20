@@ -1,17 +1,6 @@
 <view class="chat-root">
   <navigation-bar homeButton="{{true}}" title="农技咨询" back="{{true}}" color="#166534" background="#ecfdf5"></navigation-bar>
   <view class="page-main">
-    <view class="hint-bar" bindtap="goSessions">
-      <view class="hint-left">
-        <text>查看全部会话</text>
-        <text class="stream-tag" wx:if="{{streamHint}}">{{streamHint}}</text>
-      </view>
-      <text class="link">›</text>
-    </view>
-    <view class="ctx-bar" wx:if="{{contextLabel}}">
-      <text class="ctx-label">{{contextLabel}}</text>
-      <text class="ctx-desc" wx:if="{{contextDesc}}">{{contextDesc}}</text>
-    </view>
     <view class="msg-scroll-wrap">
     <scroll-view
       class="msg-area"
@@ -21,11 +10,6 @@
       style="height: {{msgAreaPx}}px;"
     >
       <view wx:if="{{loadingHistory}}" class="sys">加载历史…</view>
-      <view wx:if="{{!messages.length && !loadingHistory}}" class="chat-empty ui-empty">
-        <text class="ui-empty-icon">🌾</text>
-        <text class="ui-empty-title">您好，我是水稻病虫害助手</text>
-        <text class="ui-empty-sub">在下方输入问题并发送，我会以气泡形式在这里回复您。</text>
-      </view>
       <block wx:for="{{messages}}" wx:key="index">
         <view id="msg-{{index}}" class="msg-row {{item.role}}">
           <view class="msg-avatar" wx:if="{{item.role === 'assistant'}}">🌾</view>
@@ -64,7 +48,7 @@
       class="composer-input"
       auto-height
       maxlength="2000"
-      placeholder="输入问题，发送后与 AI 对话（支持流式回复）"
+      placeholder="输入问题，发送后与 AI 对话"
       value="{{input}}"
       bindinput="onInput"
       disabled="{{sending}}"

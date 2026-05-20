@@ -7,6 +7,7 @@ Page({
     password: '',
     showPassword: false,
     loading: false,
+    showForgotModal: false,
   },
   onUsername(e: WechatMiniprogram.Input) {
     this.setData({ username: e.detail.value })
@@ -52,5 +53,11 @@ Page({
   },
   goRegister() {
     wx.navigateTo({ url: PAGE_REGISTER })
+  },
+  forgotPassword() {
+    this.setData({ showForgotModal: true })
+  },
+  closeForgotModal() {
+    this.setData({ showForgotModal: false })
   },
 })

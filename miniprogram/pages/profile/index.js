@@ -18,10 +18,6 @@ Page({
     }
   },
 
-  goAdmin() {
-    wx.navigateTo({ url: "/pages/admin/index" })
-  },
-
   logout() {
     wx.removeStorageSync("token")
     wx.reLaunch({ url: "/package-auth/login/login" })

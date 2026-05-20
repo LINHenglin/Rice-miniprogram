@@ -15,53 +15,6 @@
   overflow: hidden;
 }
 
-.hint-bar {
-  flex-shrink: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16rpx 28rpx;
-  font-size: 26rpx;
-  color: #166534;
-  background: linear-gradient(180deg, #f0fdf4 0%, #eaf8ef 100%);
-  border-bottom: 1rpx solid #d9eadf;
-}
-
-.hint-left {
-  display: flex;
-  flex-direction: column;
-  gap: 6rpx;
-}
-
-.stream-tag {
-  font-size: 22rpx;
-  color: #6b7280;
-}
-
-.hint-bar .link {
-  font-size: 36rpx;
-}
-
-.ctx-bar {
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6rpx;
-  padding: 16rpx 28rpx;
-  background: linear-gradient(135deg, #166534 0%, #15803d 100%);
-}
-
-.ctx-label {
-  color: #fff;
-  font-size: 26rpx;
-  font-weight: 600;
-}
-
-.ctx-desc {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 22rpx;
-}
-
 /* 外层占满主区剩余高度，内层 scroll-view 用 style 固定 px 高度（真机可滚到底） */
 .msg-scroll-wrap {
   flex: 1;
@@ -88,10 +41,6 @@
   color: #9ca3af;
   font-size: 24rpx;
   padding: 16rpx;
-}
-
-.chat-empty {
-  margin: 24rpx 20rpx 32rpx;
 }
 
 /* 一行 = 头像 + 对话框 */

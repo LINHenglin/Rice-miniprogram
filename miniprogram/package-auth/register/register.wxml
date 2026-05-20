@@ -17,21 +17,6 @@
       <text class="field-err" wx:if="{{errUsername}}">{{errUsername}}</text>
     </view>
     <view class="field">
-      <text class="label">邮箱</text>
-      <input
-        class="input {{errEmail ? 'input-err' : ''}}"
-        type="text"
-        placeholder="请输入邮箱"
-        placeholder-class="ph"
-        value="{{email}}"
-        data-field="email"
-        bindinput="onEmail"
-        bindfocus="onFieldFocus"
-        bindblur="onFieldBlur"
-      />
-      <text class="field-err" wx:if="{{errEmail}}">{{errEmail}}</text>
-    </view>
-    <view class="field">
       <text class="label">密码</text>
       <view class="password-row {{errPassword ? 'row-err' : ''}}">
         <input

@@ -22,7 +22,7 @@ Page({
       wx.navigateTo({ url: PAGE_LOGIN })
       return
     }
-    wx.navigateTo({ url: '/pages/chat-sessions/chat-sessions' })
+    wx.navigateTo({ url: '/pages/chat/chat' })
   },
   goProfile() {
     wx.switchTab({ url: '/pages/profile/profile' })

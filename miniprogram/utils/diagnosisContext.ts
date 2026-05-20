@@ -54,7 +54,6 @@ export function buildDefaultPrompt(ctx: DiagnosisContext): string {
 export function buildContextPrefix(ctx: DiagnosisContext): string {
   if (ctx.analysisResult) {
     const meta: string[] = []
-    if (ctx.detectionRecordId != null) meta.push(`记录ID：${ctx.detectionRecordId}`)
     if (ctx.riceVariety) meta.push(`品种：${ctx.riceVariety}`)
     if (ctx.symptomDesc) meta.push(`症状描述：${ctx.symptomDesc}`)
     const head = meta.length ? meta.join('；') + '\n\n' : ''

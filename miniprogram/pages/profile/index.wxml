@@ -3,7 +3,6 @@
     <view class="row"><text class="label">用户名：</text><text>{{userInfo.username || '-'}}</text></view>
     <view class="row"><text class="label">邮箱：</text><text>{{userInfo.email || '-'}}</text></view>
     <view class="row"><text class="label">角色：</text><text>{{userInfo.role || '-'}}</text></view>
-    <button bindtap="goAdmin" wx:if="{{userInfo.role === 'admin'}}">进入管理端</button>
   </view>
   <view class="card" wx:else>
     <text>暂无用户信息</text>

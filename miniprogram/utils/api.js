@@ -53,31 +53,7 @@ const aiApi = {
   }
 }
 
-const adminApi = {
-  getStats() {
-    return request({
-      url: "/admin/stats",
-      method: "GET"
-    })
-  },
-  getUserPage(page, pageSize, keyword) {
-    return request({
-      url: "/admin/user/pageQuery",
-      method: "POST",
-      data: { page, pageSize, keyword: keyword || "" }
-    })
-  },
-  setUserStatus(userId, disabled) {
-    return request({
-      url: "/admin/user/status",
-      method: "POST",
-      data: { userId, disabled }
-    })
-  }
-}
-
 module.exports = {
   userApi,
-  aiApi,
-  adminApi
+  aiApi
 }

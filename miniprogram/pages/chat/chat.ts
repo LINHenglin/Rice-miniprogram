@@ -31,12 +31,8 @@ Page({
     scrollInto: '',
     /** scroll-view 明确高度（px），避免 Skyline/flex 下滚不到底 */
     msgAreaPx: 400,
-    streamHint: '',
-    contextLabel: '',
-    contextDesc: '',
     /** 待发送的诊断上下文：第一次发送时拼到 question 前 */
     pendingContextText: '',
-    contextHasReport: false,
   },
   onLoad(query: Record<string, string | undefined>) {
     if (!requireLogin()) {
@@ -44,12 +40,9 @@ Page({
     }
     const fromQuery = query.memoryId ? decodeURIComponent(query.memoryId) : ''
     const memoryId = fromQuery || `memoryid${Date.now()}`
-    const streamHint = isChunkedStreamSupported()
-      ? ''
-      : '当前基础库不支持分块传输，将使用整段回复'
     const win = wx.getWindowInfo()
     const guessH = Math.max(280, Math.floor(win.windowHeight * 0.52))
-    this.setData({ memoryId, streamHint, msgAreaPx: guessH })
+    this.setData({ memoryId, msgAreaPx: guessH })
 
     const ctx = fromQuery ? popDiagnosisContext(memoryId) : null
     if (ctx) {
@@ -77,22 +70,10 @@ Page({
       .exec()
   },
   applyDiagnosisContext(ctx: DiagnosisContext) {
-    const idLabel = ctx.detectionRecordId != null ? ` ${ctx.detectionRecordId}` : ''
-    const contextLabel = `已关联诊断记录${idLabel}`
-    const descParts: string[] = []
-    if (ctx.classCn) descParts.push(ctx.classCn)
-    if (ctx.confidence != null) descParts.push(`置信度 ${(ctx.confidence * 100).toFixed(1)}%`)
-    if (ctx.riceVariety) descParts.push(`品种：${ctx.riceVariety}`)
-    const hasReport = !!(ctx.analysisResult && ctx.analysisResult.trim())
-    if (hasReport) descParts.push('已载入完整分析报告')
-    const contextDesc = descParts.join(' · ')
     this.setData(
       {
-        contextLabel,
-        contextDesc,
         input: buildDefaultPrompt(ctx),
         pendingContextText: buildContextPrefix(ctx),
-        contextHasReport: hasReport,
       },
       () => this.updateMsgScrollHeight()
     )
@@ -100,9 +81,6 @@ Page({
   onUnload() {
     if (activeStream) activeStream.abort()
     activeStream = null
-  },
-  goSessions() {
-    wx.navigateTo({ url: '/pages/chat-sessions/chat-sessions' })
   },
   onInput(e: WechatMiniprogram.Input) {
     this.setData({ input: e.detail.value })

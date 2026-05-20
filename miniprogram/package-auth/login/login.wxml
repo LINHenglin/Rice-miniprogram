@@ -6,7 +6,7 @@
   <view class="form">
     <view class="field">
       <text class="label">用户名</text>
-      <input class="input" placeholder="用户名或邮箱" bindinput="onUsername" value="{{username}}" />
+      <input class="input" placeholder="用户名" bindinput="onUsername" value="{{username}}" />
     </view>
     <view class="field">
       <text class="label">密码</text>
@@ -22,6 +22,25 @@
       </view>
     </view>
     <button class="btn primary" loading="{{loading}}" disabled="{{loading}}" bindtap="submit">登录</button>
-    <view class="link" bindtap="goRegister">没有账号？去注册</view>
+    <view class="links">
+      <text class="link" bindtap="goRegister">没有账号？去注册</text>
+      <view class="link-sep"></view>
+      <text class="link muted" bindtap="forgotPassword">忘记密码</text>
+    </view>
+  </view>
+</view>
+
+<view class="modal-mask" wx:if="{{showForgotModal}}" bindtap="closeForgotModal">
+  <view class="modal-card" catchtap>
+    <view class="modal-icon-wrap">
+      <text class="modal-icon">🔑</text>
+    </view>
+    <text class="modal-title">忘记密码</text>
+    <text class="modal-desc">请联系管理员处理</text>
+    <view class="modal-contact">
+      <view class="modal-contact-icon">💬</view>
+      <text class="modal-contact-text">19923061298</text>
+    </view>
+    <button class="modal-btn" bindtap="closeForgotModal">知道了</button>
   </view>
 </view>

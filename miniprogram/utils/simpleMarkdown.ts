@@ -1,3 +1,5 @@
+import { localizeAnalysisReport } from './analysisReportZh'
+
 /**
  * 将常见 Markdown 结构拆成行，供详情页排版（避免整段纯文本难以阅读）。
  * 仅做轻量解析，不追求完整 Markdown 语法；兼容真机 ES5 目标。
@@ -38,9 +40,10 @@ export function expandInlineMarkdownBreaks(s: string): string {
   return t
 }
 
-/** 农技对话气泡：可流式增量解析，与 parseSimpleMarkdown 输出一致 */
+/** 农技对话气泡：可流式增量解析，与 parseSimpleMarkdown 输出一致；与检测详情一致做报告中文与去括号 */
 export function parseAssistantChatMarkdown(md: string): MdLine[] {
-  return parseSimpleMarkdown(expandInlineMarkdownBreaks(md))
+  const localized = localizeAnalysisReport(md || '')
+  return parseSimpleMarkdown(expandInlineMarkdownBreaks(localized))
 }
 
 export function parseSimpleMarkdown(md: string): MdLine[] {

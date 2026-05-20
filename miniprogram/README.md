@@ -8,7 +8,8 @@
 - `pages/diagnosis` 诊断（图片上传 + 诊断请求）
 - `pages/chat` AI 对话（非流式）
 - `pages/profile` 个人信息
-- `pages/admin` 管理端基础能力（统计 + 用户列表 + 用户启停）
+
+管理员功能请使用 Web 管理端，小程序不包含管理模块。
 
 ## 使用方式
 
